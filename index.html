@@ -1,0 +1,306 @@
+ <!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reward Wealth AI</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
+    #app { display: flex; flex-direction: column; height: 100%; }
+    #chat-area { flex: 1; overflow-y: auto; }
+    .typing-dot { animation: typingBounce 1.4s infinite; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingBounce { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .msg-animate { animation: fadeInUp 0.4s ease-out; }
+    .suggestion-btn { cursor: pointer; transition: all 0.2s ease; }
+    .suggestion-btn:hover { transform: translateY(-2px); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full" style="background: linear-gradient(135deg, #0a1628 0%, #0d1f35 50%, #051929 100%);">
+  <div id="app">
+   <div id="app" class="h-full w-full flex flex-col overflow-hidden" style="background: linear-gradient(135deg, #0a1628 0%, #0d1f35 50%, #051929 100%);">
+    <!-- About Modal -->
+    <div id="about-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center;">
+     <div style="background: #0f2035; border-radius: 16px; padding: 2rem; max-width: 500px; width: 90%; max-height: 80%; overflow-y: auto; border: 1px solid rgba(16,185,129,0.15); box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+       <h2 style="color: white; font-size: 1.5rem; font-weight: bold; margin: 0;">About Us</h2><button id="close-modal" style="background: none; border: none; color: #10b981; cursor: pointer; font-size: 1.5rem; padding: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">✕</button>
+      </div>
+      <div style="background: rgba(16,185,129,0.05); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(16,185,129,0.1); margin-bottom: 1.5rem; text-align: center;"><img src="https://i.ibb.co/CyFjR1C/file-00000000708c71fd9f18971a3b9a32c8.png" alt="Reward Logo" style="width: 80px; height: 80px; border-radius: 12px; margin-bottom: 1rem;" loading="lazy">
+       <h3 style="color: #10b981; font-size: 1.25rem; margin: 0 0 0.5rem 0;">Reward Investments &amp; Services Ltd</h3>
+      </div>
+      <div style="color: #d1e3dd; line-height: 1.8; font-size: 0.95rem;">
+       <p style="margin: 0 0 1rem 0;"><strong style="color: #6ee7b7;">Incorporated:</strong> 1995</p>
+       <p style="margin: 0 0 1rem 0;"><strong style="color: #6ee7b7;">Company Type:</strong> Private Limited Liability Company</p>
+       <p style="margin: 0 0 1.5rem 0;"><strong style="color: #6ee7b7;">Mission:</strong> Operating in the capital market with a commitment to excellence and innovation in financial services.</p>
+       <div style="background: rgba(16,185,129,0.08); padding: 1rem; border-radius: 8px; border-left: 3px solid #10b981; margin-bottom: 1.5rem;">
+        <p style="color: #6ee7b7; font-weight: 600; margin: 0 0 0.75rem 0;">Our Services</p>
+        <ul style="color: #d1e3dd; margin: 0; padding-left: 1.5rem;">
+         <li style="margin-bottom: 0.5rem;">📊 Stockbroking</li>
+         <li style="margin-bottom: 0.5rem;">💼 Investment Advisory</li>
+         <li style="margin-bottom: 0.5rem;">🎯 Portfolio Management</li>
+         <li style="margin-bottom: 0;">📋 Consultancy Services</li>
+        </ul>
+       </div>
+       <p style="margin: 0; font-size: 0.9rem; color: rgba(209,227,221,0.7); text-align: center; padding-top: 1rem; border-top: 1px solid rgba(16,185,129,0.1);">Building wealth through trusted financial expertise and innovation.</p>
+      </div>
+     </div>
+    </div><!-- Header -->
+    <header style="border-bottom: 1px solid rgba(16,185,129,0.15); background: linear-gradient(135deg, #0a1628 0%, #0f2035 100%); padding: 1rem; display: flex; align-items: center; justify-content: space-between;">
+     <div style="display: flex; align-items: center; gap: 1rem; flex: 1;"><img src="https://i.ibb.co/CyFjR1C/file-00000000708c71fd9f18971a3b9a32c8.png" alt="Reward Logo" style="width: 44px; height: 44px; border-radius: 8px; object-fit: contain;" loading="lazy" onerror="console.error('Logo failed to load:', this.src); this.style.background='linear-gradient(135deg, #10b981, #059669)';">
+      <div style="flex: 1;">
+       <h1 id="header-name" style="color: white; font-weight: bold; font-size: 1.125rem; margin: 0; letter-spacing: 0.5px;">Reward AI Assistant</h1>
+       <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: pulse 2s infinite;"></span>
+        <p style="font-size: 0.75rem; color: #6ee7b7; margin: 0;">Ready to help you build wealth</p>
+       </div>
+      </div>
+     </div>
+    </header><!-- Chat Area -->
+    <div id="chat-area" style="flex: 1; overflow-y: auto; padding: 1.25rem; padding-bottom: 1rem;">
+     <!-- Messages render here -->
+    </div><!-- Input Area -->
+    <div style="border-top: 1px solid rgba(16,185,129,0.12); background: #0c1d30; padding: 0.75rem; padding-top: 0.75rem; box-shadow: 0 -2px 10px rgba(0,0,0,0.3);">
+     <form id="chat-form" style="display: flex; gap: 0.5rem; align-items: flex-end;">
+      <textarea id="user-input" placeholder="Ask about dividends, stocks, portfolio..." rows="1" style="flex: 1; resize: none; border-radius: 12px; padding: 0.75rem; font-size: 0.875rem; background: #12263a; color: #d1e3dd; border: 1px solid rgba(16,185,129,0.15); font-family: 'DM Sans', sans-serif; max-height: 120px; outline: none;"></textarea> <button type="submit" id="send-btn" style="padding: 0.5rem 1rem; border-radius: 8px; flex-shrink: 0; cursor: pointer; transition: all 0.2s; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(16,185,129,0.3);"> Send <i data-lucide="arrow-right" style="width:16px;height:16px;"></i> </button>
+     </form>
+     <div style="text-align: center; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(16,185,129,0.1);">
+      <p style="margin: 0 0 0.25rem 0; color: rgba(209,227,221,0.25); font-size: 11px;">Reward Investments &amp; Services Ltd — Making wealth-building accessible</p>
+      <p style="margin: 0; color: rgba(16,185,129,0.5); font-size: 10px;">Developed by I.TEC GLOBAL</p>
+     </div>
+    </div>
+   </div>
+   <script>
+// Knowledge base with investment advice
+const knowledgeBase = [
+  {
+    triggers: ['new', 'beginner', 'start', 'first', 'beginning', 'new investor'],
+    answer: '🎉 Welcome to investing!\n\n**Start Small:**\n→ You need just ₦10k to begin\n→ Consistent beats big amounts\n→ Start now, not when perfect\n\n**The Process:**\n1️⃣ Learn basics\n2️⃣ Open brokerage account\n3️⃣ Make first investment\n4️⃣ Stay consistent\n\n**Real Math:**\n₦5,000/month at 15% growth:\n• 5 years: ₦411k\n• 10 years: ₦1.2M\n• 20 years: ₦5.8M',
+    suggestions: ['How do stocks work?', 'What about dividends?', 'Which stocks should I buy?']
+  },
+  {
+    triggers: ['stock', 'share', 'equity', 'trading'],
+    answer: '📈 **What are Stocks?**\n\nOwning a piece of a company!\n\n**Simple Example:**\n→ GTBank worth ₦100B\n→ Split into 1B shares\n→ Each share = ₦100\n→ You buy 100 shares = 0.00001% owner\n\n**Why Own Stocks?**\n💰 Growth: Price goes up\n💰 Income: Dividends (profits)\n\n**Popular Nigerian Stocks:**\n• GTBank: ₦37/share\n• Nestlé: ₦780/share\n• Dangote: ₦2,100/share',
+    suggestions: ['Tell me about dividends', 'How to pick stocks?', 'What\'s a good portfolio?']
+  },
+  {
+    triggers: ['dividend', 'income', 'passive', 'profit', 'earnings'],
+    answer: '💰 **Dividends = Money from Nowhere!**\n\nCompanies share profits with you.\n\n**Real Example:**\n→ GTBank profit: ₦50B\n→ Shares: 1B\n→ Dividend: ₦10 per share!\n\n**You Own 100 Shares?**\n100 × ₦10 = ₦1,000 FREE! 🎁\n\n**The Magic: Reinvest Dividends**\n→ ₦1,000 buys 10 more shares\n→ Next year: ₦1,100 dividend\n→ Compound growth explodes!\n\n**20 Years:**\n• Without reinvestment: ₦200k\n• With reinvestment: ₦1.2M',
+    suggestions: ['Which stocks pay best?', 'How often?', 'Show more examples']
+  },
+  {
+    triggers: ['portfolio', 'diversify', 'balance', 'allocation'],
+    answer: '🎯 **Build a Balanced Portfolio**\n\n**Why Balance?**\nDon\'t put all eggs in one basket!\n\n**Sample ₦50k/month Split:**\n• 40% Growth Stocks (₦20k)\n• 30% Dividend Stocks (₦15k)\n• 20% Bonds (₦10k)\n• 10% Mutual Funds (₦5k)\n\n**5-Year Projection:**\nInvest ₦3M total\n→ Growth to ₦4.3M\n→ Gain: ₦1.3M! 📈\n\n**Portfolio Rules:**\n✅ Diversify\n✅ Rebalance quarterly\n✅ Reinvest dividends\n✅ Don\'t panic sell',
+    suggestions: ['How to start?', 'What\'s my risk level?', 'Nigerian stocks to buy?']
+  },
+  {
+    triggers: ['market', 'nigerian', 'ngx', 'exchange'],
+    answer: '🇳🇬 **Nigerian Exchange (NGX)**\n\n**The Facts:**\n📊 150+ companies\n💰 ₦100T+ market value\n📈 26% average annual returns\n🌍 Africa\'s top exchange\n\n**Top Sectors:**\n🏦 Banking: GTBank, Zenith, Access\n🛒 Consumer: Nestlé, Unilever\n⛽ Oil: Seplat\n🏭 Industrial: Dangote\n\n**Why Invest Now:**\n✨ Young population\n✨ Growing economy\n✨ Tech boom\n✨ Strong dividends',
+    suggestions: ['Best sectors?', 'Recommended stocks?', 'How to trade?']
+  },
+  {
+    triggers: ['risk', 'lose', 'crash', 'safe', 'scared', 'afraid'],
+    answer: '⚖️ **Risk vs Reward**\n\n**The Truth:**\nYes, you CAN lose money short-term.\nBut historically you WON\'T long-term.\n\n**Historical Facts:**\n📊 NGX 10-year: NEVER negative\n📉 Short-term swings: Normal\n📈 Long-term: Always positive\n\n**Risk Levels:**\n🟢 LOW: Bonds (8-12%)\n🟡 MID: Dividend stocks (12-18%)\n🔴 HIGH: Growth stocks (20%+)\n\n**Real Story - COVID 2020:**\n→ Market down 40%\n→ Panic sellers: Lost forever\n→ Patient investors: Up 100% by 2021',
+    suggestions: ['What\'s my risk level?', 'How to stay calm?', 'Long-term strategy?']
+  },
+  {
+    triggers: ['thank', 'thanks', 'awesome', 'great'],
+    answer: '🎉 **You\'re awesome!**\n\nAsking these questions puts you TOP 10%!\n\n**Remember:**\n→ Every millionaire started with ₦1k\n→ Your future self thanks you TODAY\n→ Small consistent wins = BIG results\n→ You\'ve got this! 💪\n\n**Next Step:**\nPick ONE action:\n✅ Open a brokerage account\n✅ Research 3 stocks\n✅ Calculate your budget\n✅ Join investment community',
+    suggestions: ['Get started now', 'Show me quick wins', 'Build my portfolio']
+  }
+];
+
+function matchesTrigger(msg, trigger) {
+  const m = msg.toLowerCase().trim();
+  const t = trigger.toLowerCase();
+  if (m.includes(t)) return true;
+  const words = m.split(/\s+/);
+  return words.some(w => w.includes(t.slice(0, 3)) || t.includes(w.slice(0, 3)));
+}
+
+function getAIResponse(msg) {
+  for (let item of knowledgeBase) {
+    for (let trigger of item.triggers) {
+      if (matchesTrigger(msg, trigger)) {
+        return { answer: item.answer, suggestions: item.suggestions };
+      }
+    }
+  }
+  return {
+    answer: '💡 Great question!\n\nI help with:\n• Getting started investing\n• Understanding stocks\n• Dividend income\n• Building portfolios\n• Nigerian market\n• Managing risk\n\nWhat interests you most?',
+    suggestions: ['I\'m new to investing', 'Explain stocks', 'Tell me about dividends']
+  };
+}
+
+function formatText(t) {
+  return t
+    .replace(/\n/g, '<br>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong style="color:#6ee7b7;">$1</strong>')
+    .replace(/→ /g, '<span style="color:#10b981;">→</span> ')
+    .replace(/• /g, '<span style="color:#10b981;">•</span> ')
+    .replace(/\d+️⃣/g, (m) => `<span style="color:#10b981;">${m}</span>`);
+}
+
+function addMessage(text, isUser) {
+  const chat = document.getElementById('chat-area');
+  const div = document.createElement('div');
+  div.className = 'msg-animate';
+  div.style.display = 'flex';
+  div.style.gap = '0.75rem';
+  div.style.marginBottom = '1rem';
+  div.style.maxWidth = '90%';
+  
+  if (isUser) {
+    div.style.justifyContent = 'flex-end';
+    div.innerHTML = `<div style="background: linear-gradient(135deg, #10b981, #059669); border-radius: 12px; padding: 0.75rem; max-width: 80%;"><p style="color: white; font-size: 0.875rem; margin: 0; line-height: 1.5;">${text}</p></div>`;
+  } else {
+    div.innerHTML = `<div style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #10b981, #059669); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.25rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline></svg></div><div style="background: #12263a; border: 1px solid rgba(16,185,129,0.12); border-radius: 12px; padding: 0.75rem; max-width: 80%;"><p style="color: #d1e3dd; font-size: 0.875rem; margin: 0; line-height: 1.5;">${formatText(text)}</p></div>`;
+  }
+  
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function showTyping() {
+  const chat = document.getElementById('chat-area');
+  const div = document.createElement('div');
+  div.id = 'typing-indicator';
+  div.className = 'msg-animate';
+  div.style.display = 'flex';
+  div.style.gap = '0.75rem';
+  div.innerHTML = `<div style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #10b981, #059669); display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline></svg></div><div style="background: #12263a; border: 1px solid rgba(16,185,129,0.12); border-radius: 12px; padding: 0.75rem; display: flex; gap: 0.375rem;"><div class="typing-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></div><div class="typing-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></div><div class="typing-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></div></div>`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typing-indicator');
+  if (el) el.remove();
+}
+
+function sendMessage(text) {
+  if (!text.trim()) return;
+  
+  addMessage(text, true);
+  document.getElementById('user-input').value = '';
+  document.getElementById('user-input').style.height = 'auto';
+  
+  showTyping();
+  
+  setTimeout(() => {
+    removeTyping();
+    const res = getAIResponse(text);
+    addMessage(res.answer, false);
+    
+    if (res.suggestions && res.suggestions.length) {
+      const chat = document.getElementById('chat-area');
+      const div = document.createElement('div');
+      div.className = 'msg-animate';
+      div.style.display = 'flex';
+      div.style.flexWrap = 'wrap';
+      div.style.gap = '0.5rem';
+      div.style.marginTop = '0.5rem';
+      div.style.marginLeft = '2.5rem';
+      
+      res.suggestions.forEach(s => {
+        const btn = document.createElement('button');
+        btn.style.cssText = 'background: linear-gradient(135deg, #10b981, #059669); color: white; border: 1px solid rgba(16,185,129,0.4); padding: 0.5rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; cursor: pointer; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); font-family: "DM Sans", sans-serif; font-weight: 500; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);';
+        btn.textContent = s;
+        btn.onmouseover = () => btn.style.transform = 'scale(1.08) translateY(-3px)';
+        btn.onmouseout = () => btn.style.transform = 'scale(1) translateY(0)';
+        btn.onclick = () => sendMessage(s);
+        div.appendChild(btn);
+      });
+      
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+  }, 600 + Math.random() * 600);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.lucide) lucide.createIcons();
+  
+  // About Modal Handler
+  const aboutModal = document.getElementById('about-modal');
+  const closeBtn = document.getElementById('close-modal');
+  
+  if (aboutModal && closeBtn) {
+    closeBtn.onclick = () => aboutModal.style.display = 'none';
+    aboutModal.onclick = (e) => {
+      if (e.target === aboutModal) aboutModal.style.display = 'none';
+    };
+  }
+  
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('user-input');
+  
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendMessage(input.value);
+  });
+  
+  input.addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+  });
+  
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage(input.value);
+    }
+  });
+  
+  // Element SDK
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig: { app_name_input: 'Reward AI Assistant' },
+      onConfigChange: async (cfg) => {
+        const name = cfg.app_name_input || 'Reward AI Assistant';
+        const header = document.getElementById('header-name');
+        if (header) header.textContent = name;
+      },
+      mapToCapabilities: () => ({ recolorables: [], borderables: [], fontEditable: undefined, fontSizeable: undefined }),
+      mapToEditPanelValues: (cfg) => new Map([['app_name_input', cfg.app_name_input || 'Reward AI Assistant']])
+    });
+  }
+  
+  // Show initial welcome
+  addMessage('Hey there! 👋 Welcome to Reward AI Assistant! I\'m here to help you understand investing and build your wealth. What would you like to know?', false);
+  setTimeout(() => {
+    const chat = document.getElementById('chat-area');
+    const div = document.createElement('div');
+    div.className = 'msg-animate';
+    div.style.display = 'flex';
+    div.style.flexWrap = 'wrap';
+    div.style.gap = '0.5rem';
+    div.style.marginTop = '0.5rem';
+    div.style.marginLeft = '2.5rem';
+    
+    ['🚀 I\'m new to investing', '⚡ Tell me about dividends', '📚 Explain stocks', '💼 I\'m ready to invest', 'ℹ️ About Us'].forEach(s => {
+      const btn = document.createElement('button');
+      btn.style.cssText = 'background: linear-gradient(135deg, #10b981, #059669); color: white; border: 1px solid rgba(16,185,129,0.4); padding: 0.5rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; cursor: pointer; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); font-family: "DM Sans", sans-serif; font-weight: 500; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);';
+      btn.textContent = s;
+      btn.onmouseover = () => btn.style.transform = 'scale(1.08) translateY(-3px)';
+      btn.onmouseout = () => btn.style.transform = 'scale(1) translateY(0)';
+      btn.onclick = () => s === 'ℹ️ About Us' ? document.getElementById('about-modal').style.display = 'flex' : sendMessage(s);
+      div.appendChild(btn);
+    });
+    
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+  }, 400);
+});
+  </script>
+  </div>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e94c41454b8ef17',t:'MTc3NTY4Nzk0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
